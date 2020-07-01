@@ -10,7 +10,7 @@
 ### Pranathi Nalluri ( Wiki link : https://github.com/Pranathi-07/BDP-ICP1/wiki/Exam1 )
 
 
-###  I have worked on Hive use case in this project. The main idea of this Hive use case is to collect Zomato Restaurants information using hive Queries. These Queries can be used in real time to collect some useful information like which restaurants have highest rating and which restaurants have more number of cuisines available.
+### The main idea of this Hive use case is to collect Zomato Restaurants information using hive Queries. These Queries can be used in real time to collect some useful information like which restaurants have highest rating and which restaurants have more number of cuisines available.
 
 ##  Hive Table is created first to perform Queries. To Create a hive table below command is used :  
 
