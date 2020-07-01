@@ -10,11 +10,16 @@
 ### Pranathi Nalluri ( Wiki link : https://github.com/Pranathi-07/BDP-ICP1/wiki/Exam1 )
 
 
-### Implementing Map-Reduce Algorithm to find top 10 rated videos on youtube. I have worked on mapper class for this task.
+### Implementing Map-Reduce Algorithm to find top 10 rated videos on youtube. I have worked on mapper class for this task. Map-reduce deals with key value pairs.
+
+### Mapper Class : 
+
+Mapper class stores video rating in a variable and also stores their videoID.
+Overriding map runs for every line and each line is converted to string and splits each record by using tab space.
+Checks if the string length is greater than 6 and taking seventh column which is rating and sending the key value as videoID and rating to reducer class.
+
 
 ![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/YouTubeTopRated-output/Topratedvideos_map.PNG)
-
-
 
 
 ### The main idea of this Hive use case is to collect Zomato Restaurants information using hive Queries. These Queries can be used in real time to collect some useful information like which restaurants have highest rating and which restaurants have more number of cuisines available.
