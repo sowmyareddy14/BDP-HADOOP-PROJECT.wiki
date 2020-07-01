@@ -1,21 +1,118 @@
 # Hadoop - Project
 
-## The main idea of the Hive use case is to collect Zomato Restaurants information using hive Queries. These Queries can be used in real time to collect some useful information like which restaurants have highest rating and which restaurants have more number of cuisines available.
+### Class ID : 2 
+### Name : Sowmya Reddy Katukuri
 
-### Hive Table is created first to perform Queries. To Create a hive table below command is used :  
+### Team - 2
+### Other Team Members :  
+### Ravindra Reddy Chennapareddy  (Wiki link : https://github.com/chravi414/BDP/wiki/BDP-Exam1 )
+### Anmisha Brahmadevara  ( Wiki link :  https://github.com/anmisha25/bdpexam/wiki )
+### Pranathi Nalluri ( Wiki link : https://github.com/Pranathi-07/BDP-ICP1/wiki/Exam1 )
 
-create table Zomato(Restaurant_ID INT, Restaurant_Name STRING, Country_Code SMALLINT, City STRING, Address ARRAY<STRING>, Locality ARRAY<STRING>, Locality_Verbose ARRAY<STRING>, Longitude FLOAT, Latitude FLOAT, Cuisines ARRAY<STRING>, AverageCost_2 INT, Currency STRING,Has_Tablebooking STRING,Has_Onlinedelivery STRING, Isdelivering_now STRING, Switchtoorder_menu STRING, Price_range TINYINT, Aggregate_rating FLOAT, Rating_color STRING, Rating_text STRING, Votes INT)row format delimited fields terminated by ‘,’ collection items terminated by '#' stored as textfile tblproperties ("skip.header.line.count"="1");
+
+###  I have worked on Hive use case in this project. The main idea of this Hive use case is to collect Zomato Restaurants information using hive Queries. These Queries can be used in real time to collect some useful information like which restaurants have highest rating and which restaurants have more number of cuisines available.
+
+##  Hive Table is created first to perform Queries. To Create a hive table below command is used :  
+
+### create table Zomato(Restaurant_ID INT, Restaurant_Name STRING, Country_Code SMALLINT, City STRING, Address ARRAY<STRING>, Locality ARRAY<STRING>, Locality_Verbose ARRAY<STRING>, Longitude FLOAT, Latitude FLOAT, Cuisines ARRAY<STRING>, AverageCost_2 INT, Currency STRING,Has_Tablebooking STRING,Has_Onlinedelivery STRING, Isdelivering_now STRING, Switchtoorder_menu STRING, Price_range TINYINT, Aggregate_rating FLOAT, Rating_color STRING, Rating_text STRING, Votes INT)row format delimited fields terminated by ‘,’ collection items terminated by '#' stored as textfile tblproperties ("skip.header.line.count"="1");
 
 
-### Loading Data into Table :  
+## Loading Data into Table :  
 
-load data local inpath '/home/cloudera/Desktop/zomato.csv' into table Zomato;
-
+### load data local inpath '/home/cloudera/Desktop/zomato.csv' into table Zomato;
 
 ![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/1tablecreation_dataload.PNG)
 
+# Queries Executed On table are shown below
 
-## Queries Executed On table are shown below
+## Query -1 : To find restaurants whose currency matches with indian currency 
+
+### select Restaurant_ID,Restaurant_Name,Currency from Zomato where Currency like 'Indian%'
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query1.PNG)
+
+
+## Query -2 : To find numbers of restaurants in each countrycode
+
+### select Country_Code, count(Country_Code) from Zomato group by Country_Code;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query2.PNG)
+
+
+## Query -3 : To get top 10 restaurants who has online delivery option and also have highest rating
+
+### select Restaurant_ID,Restaurant_Name,Aggregate_rating from Zomato where Has_Onlinedelivery="Yes" order by Aggregate_rating desc limit 10;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query3.PNG)
+
+
+## Query -4 : Concatinate latitude and longitude for country code 166
+
+### select Restaurant_Name,concat(Latitude,",",Longitude) as location from Zomato where Country_Code=166 limit 10;
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query4.PNG)
+
+
+## Query -5 : To find restaurants which offer more than 6 cuisines
+
+### select  Restaurant_Name, size(Cuisines) as number of cuisines from Zomato where size(Cuisines)>6;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query5.PNG)
+
+
+## Query -6 : To find restaurants with american and italian cuisines
+
+### select Restaurant_Name,AverageCost_2 from Zomato where array_contains(Cuisines,"American","Italian") limit 10;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query6.PNG)
+
+
+## Query -7 : To find the average Rating for each country
+
+### select Country_Code,avg(Aggregate_rating) as Avg_country_rating from Zomato Cluster by Country_Code;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query7.PNG)
+
+
+## Query -8 : To find wordcount for rating text
+
+### select word,count(1) as cnt from (select explode(Rating_text) as word from Zomato) group by word order by cnt;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query8_1.PNG)
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query8_2.PNG)
+
+
+## Query -9 : To find top 2 restaurants with highest votes for each Excellent and very good rating text
+
+### select Restaurant_ID,City from (select Restaurant_ID,City, votes from Zomato where Rating_text="Excellent" order by votes desc limit 2 UNION ALL select Restaurant_ID,City, votes from Zomato where Rating_text="Excellent" order by votes desc limit 2) as D;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query9_1.PNG)
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query9_2.PNG)
+
+
+## Query -10 : To Display all cities for country code 1
+
+### select City from Zomato where Country_Code=1 sort by City;
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query10_1.PNG)
+
+
+![](https://github.com/sowmyareddy14/BDP-HADOOP-PROJECT/blob/master/3HiveUseCase/query10_2.PNG)
+
+
 
 
 
